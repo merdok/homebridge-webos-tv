@@ -190,6 +190,7 @@ test('stored TVs are saved in the config directory and read back', () => {
   assert.equal(read.status, 0, read.stderr);
   assert.deepEqual(JSON.parse(read.stdout), { ip: IP, mac: MAC }, 'a new process reads the stored TV back');
 
-  const devicesFiles = fs.globSync('**/webostv*/devices.json', { cwd: home });
-  assert.equal(devicesFiles.length, 1, 'devices.json is written inside HOME');
+  // the config directory differs per platform (e.g. ~/.config on Linux, ~/Library/Preferences on macOS)
+  const devicesFiles = fs.readdirSync(home, { recursive: true }).filter((file) => path.basename(file) === 'devices.json');
+  assert.equal(devicesFiles.length, 1, `devices.json is written inside HOME, found: ${devicesFiles}`);
 });
