@@ -44,13 +44,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/merdok/homebridge-webos-tv.git"
+    "url": "git+https://github.com/merdok/homebridge-webos-tv.git"
   },
   "bugs": {
     "url": "https://github.com/merdok/homebridge-webos-tv/issues"
   },
   "homepage": "https://github.com/merdok/homebridge-webos-tv#readme",
   "bin": {
-    "webostv": "./cli/index.js"
+    "webostv": "cli/index.js"
   }
 }
