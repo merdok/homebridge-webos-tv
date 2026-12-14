@@ -39,7 +39,7 @@
     "tcp-ping": "^0.1.1",
     "wake_on_lan": "^1.0.0",
     "websocket": "^1.0.32",
-    "yargs": "^17.6.0"
+    "yargs": "^18.2.1"
   },
   "repository": {
     "type": "git",
