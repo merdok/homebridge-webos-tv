@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting! Only the description and the TV model are required, but the more details you add, the faster the issue can be solved.
+        Thanks for reporting! Only the description is required, but the more details you add, the faster the issue can be solved.
 
         A debug log helps the most. To get one: set `"deepDebugLog": true` in the TV config, start Homebridge in debug mode (`homebridge -D`, or enable "Homebridge Debug Mode" in the Homebridge UI settings), restart Homebridge and reproduce the problem.
   - type: textarea
@@ -20,8 +20,7 @@ body:
     attributes:
       label: TV model
       placeholder: e.g. OLED55C3, LG G4
-    validations:
-      required: true
+
   - type: input
     id: webos-version
     attributes:
