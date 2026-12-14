@@ -5,9 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting! Most issues can only be solved with a debug log, so please include one.
+        Thanks for reporting! Only the description and the TV model are required, but the more details you add, the faster the issue can be solved.
 
-        To get it: set `"deepDebugLog": true` in the TV config, start Homebridge in debug mode (`homebridge -D`, or enable "Homebridge Debug Mode" in the Homebridge UI settings), restart Homebridge and reproduce the problem.
+        A debug log helps the most. To get one: set `"deepDebugLog": true` in the TV config, start Homebridge in debug mode (`homebridge -D`, or enable "Homebridge Debug Mode" in the Homebridge UI settings), restart Homebridge and reproduce the problem.
   - type: textarea
     id: description
     attributes:
@@ -28,22 +28,19 @@ body:
       label: webOS version and TV firmware
       description: On the TV under Settings > Support > TV information.
       placeholder: e.g. webOS 25, firmware 33.31.68
-    validations:
-      required: true
+
   - type: input
     id: plugin-version
     attributes:
       label: Plugin version
       placeholder: e.g. 2.5.3
-    validations:
-      required: true
+
   - type: input
     id: homebridge-version
     attributes:
       label: Homebridge and Node.js version
       placeholder: e.g. Homebridge 2.5.1, Node.js 24.11.0
-    validations:
-      required: true
+
   - type: dropdown
     id: setup
     attributes:
@@ -53,8 +50,7 @@ body:
         - Docker
         - HOOBS
         - Other
-    validations:
-      required: true
+
   - type: textarea
     id: config
     attributes:
@@ -67,5 +63,3 @@ body:
       label: Debug log
       description: The log with `deepDebugLog` and Homebridge debug mode enabled, covering the moment the problem happens.
       render: shell
-    validations:
-      required: true
