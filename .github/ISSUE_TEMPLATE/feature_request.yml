@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an idea for the plugin
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What would you use it for?
+      description: A real-world use case helps a lot to understand the request.
+    validations:
+      required: true
+  - type: input
+    id: tv-model
+    attributes:
+      label: TV model and webOS version
+      placeholder: e.g. OLED55C3, webOS 25

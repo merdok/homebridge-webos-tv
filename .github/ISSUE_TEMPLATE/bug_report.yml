@@ -1,0 +1,71 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Most issues can only be solved with a debug log, so please include one.
+
+        To get it: set `"deepDebugLog": true` in the TV config, start Homebridge in debug mode (`homebridge -D`, or enable "Homebridge Debug Mode" in the Homebridge UI settings), restart Homebridge and reproduce the problem.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: tv-model
+    attributes:
+      label: TV model
+      placeholder: e.g. OLED55C3, LG G4
+    validations:
+      required: true
+  - type: input
+    id: webos-version
+    attributes:
+      label: webOS version and TV firmware
+      description: On the TV under Settings > Support > TV information.
+      placeholder: e.g. webOS 25, firmware 33.31.68
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: e.g. 2.5.3
+    validations:
+      required: true
+  - type: input
+    id: homebridge-version
+    attributes:
+      label: Homebridge and Node.js version
+      placeholder: e.g. Homebridge 2.5.1, Node.js 24.11.0
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: How do you run Homebridge?
+      options:
+        - Homebridge UI (Raspberry Pi image or similar)
+        - Docker
+        - HOOBS
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: TV configuration
+      description: The device entry from your config.json. You can remove the MAC address.
+      render: json
+  - type: textarea
+    id: log
+    attributes:
+      label: Debug log
+      description: The log with `deepDebugLog` and Homebridge debug mode enabled, covering the moment the problem happens.
+      render: shell
+    validations:
+      required: true
