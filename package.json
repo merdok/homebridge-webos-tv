@@ -33,7 +33,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "chalk": "^5.0.1",
+    "chalk": "^6.0.1",
     "env-paths": "^3.0.0",
     "persist-path": "^1.0.2",
     "tcp-ping": "^0.1.1",
