@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Require Node.js 22.12.0 or later, 24 or 26, in line with the Node.js versions Homebridge supports. Node.js 18 and 20 are no longer supported.
+
 ### Fixed
 - Retry when a TV connection or registration stalls, and prevent overlapping connection attempts.
 
