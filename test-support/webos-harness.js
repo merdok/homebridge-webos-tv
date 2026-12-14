@@ -86,10 +86,9 @@ export async function createHarness(entry = 'socket', options = {}) {
   const stubs = {
     'node:events': { EventEmitter },
     'util': { default: { inherits } },
-    'fs': { readFileSync: () => 'test-pairing-key' },
+    'fs': { readFileSync: () => 'test-pairing-key', mkdirSync: () => {} },
     'websocket': { default: { client: Client } },
     'persist-path': { default: () => '/test/pairing' },
-    'mkdirp': { default: () => {} },
     'wake_on_lan': {},
     'tcp-ping': {}
   };

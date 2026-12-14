@@ -10,7 +10,7 @@
   },
   "engines": {
     "node": "^22.12.0 || ^24 || ^26",
-    "homebridge": "^1.6.0 || ^2.0.0-beta.0"
+    "homebridge": "^1.8.0 || ^2.0.0"
   },
   "keywords": [
     "homebridge-plugin",
@@ -33,14 +33,13 @@
   },
   "license": "MIT",
   "dependencies": {
+    "chalk": "^5.0.1",
+    "env-paths": "^3.0.0",
     "persist-path": "^1.0.2",
-    "websocket": "^1.0.32",
-    "mkdirp": "^1.0.4",
     "tcp-ping": "^0.1.1",
     "wake_on_lan": "^1.0.0",
-    "chalk": "^5.0.1",
-    "yargs": "^17.6.0",
-    "env-paths": "^3.0.0"
+    "websocket": "^1.0.32",
+    "yargs": "^17.6.0"
   },
   "repository": {
     "type": "git",

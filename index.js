@@ -1,5 +1,4 @@
 import * as fs from 'fs';
-import mkdirp from 'mkdirp';
 import LgTvController from './lib/LgTvController.js';
 import Events from './lib/Events.js';
 
@@ -158,7 +157,11 @@ class webosTvDevice {
 
     // check if the tv preferences directory exists, if not then create it
     if (fs.existsSync(this.prefsDir) === false) {
-      mkdirp(this.prefsDir);
+      try {
+        fs.mkdirSync(this.prefsDir, { recursive: true });
+      } catch (err) {
+        this.logError(`Could not create the TV preferences directory ${this.prefsDir}: ${err.message}`);
+      }
     }
 
     // generate the key file name for the TV if not specified

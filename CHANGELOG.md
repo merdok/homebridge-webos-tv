@@ -5,6 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- Require Homebridge 1.8.0 or later, or Homebridge 2.
+
+### Fixed
+- Create the TV preferences directory before it is used, and log an error instead of failing silently when it cannot be created.
 
 
 ## [2.5.3] - 2026-12-14
