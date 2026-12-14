@@ -1,0 +1,93 @@
+name: Release
+
+# Run from the Actions tab: Release -> Run workflow. Bumps the version, moves the
+# CHANGELOG "Unreleased" entries under the new version, publishes to npm, then pushes
+# the "Version x.y.z" commit and the vx.y.z tag and creates the GitHub release (whose
+# notes the Homebridge UI shows when updating).
+#
+# npm publishing uses npm Trusted Publishing, no token: on npmjs.com the package must
+# list this repository and the workflow file release.yml as a trusted publisher.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        type: choice
+        options: [patch, minor, major]
+        default: minor
+      version:
+        description: Or an exact version (e.g. 2.5.0), overrides the bump
+        type: string
+        required: false
+
+permissions:
+  contents: write # push the release commit and tag, create the GitHub release
+  id-token: write # npm Trusted Publishing
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # only from master, and only when started by the maintainer (also if collaborators are added later)
+    if: github.ref == 'refs/heads/master' && github.actor == 'merdok'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted Publishing needs npm 11.5.1 or later
+      - name: Check npm version
+        run: |
+          npm --version
+          node -e "const [a,b,c]=process.argv[1].split('.').map(Number); process.exit(a>11||(a===11&&(b>5||(b===5&&c>=1)))?0:1)" "$(npm --version)" || npm install -g npm@11
+
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+
+      - name: Bump the version and the changelog
+        id: prepare
+        env:
+          BUMP: ${{ inputs.version || inputs.bump }}
+        run: |
+          VERSION=$(node scripts/release.cjs prepare "$BUMP")
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            echo "::error::The tag v$VERSION already exists."
+            exit 1
+          fi
+          node scripts/release.cjs notes "$VERSION" > "$RUNNER_TEMP/release-notes.md"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Releasing $VERSION"
+
+      - name: Commit and tag
+        env:
+          VERSION: ${{ steps.prepare.outputs.version }}
+        run: |
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add package.json CHANGELOG.md
+          git commit -m "Version $VERSION"
+          git tag "v$VERSION"
+
+      # publish before pushing: if publishing fails, nothing has reached GitHub yet and
+      # the workflow can simply be run again
+      - name: Publish to npm
+        run: npm publish
+
+      - name: Push the commit and the tag
+        env:
+          VERSION: ${{ steps.prepare.outputs.version }}
+        run: git push --atomic origin HEAD:master "v$VERSION"
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.prepare.outputs.version }}
+        run: gh release create "v$VERSION" --title "$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md" --verify-tag --latest
