@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import LgTvController from './lib/LgTvController.js';
 import Events from './lib/Events.js';
 
-let Service, Characteristic, Homebridge, Accessory, HapStatusError, HAPStatus, HAPStorage;
+let Service, Characteristic, Homebridge, Accessory, HapStatusError, HAPStatus;
 
 const PLUGIN_NAME = 'homebridge-webos-tv';
 const PLATFORM_NAME = 'webostv';
@@ -22,7 +22,6 @@ export default (homebridge) => {
   Accessory = homebridge.platformAccessory;
   HapStatusError = homebridge.hap.HapStatusError;
   HAPStatus = homebridge.hap.HAPStatus;
-  HAPStorage = homebridge.hap.HAPStorage;
   homebridge.registerPlatform(PLUGIN_NAME, PLATFORM_NAME, webosTvPlatform, true);
 };
 

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Require Homebridge 1.8.0 or later, or Homebridge 2.
 
 ### Fixed
+- When turning on the TV with the `power on` cli command fails with an error, the command now stops right away instead of waiting for the timeout.
 - Create the TV preferences directory before it is used, and log an error instead of failing silently when it cannot be created.
 
 

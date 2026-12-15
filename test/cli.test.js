@@ -171,6 +171,7 @@ test('a failed TV connection is reported as an error', () => {
 
 test('the log labels are colored when color is enabled', () => {
   const res = run(['volume', 'set', IP, MAC, '20'], { extraEnv: { FORCE_COLOR: '1' } });
+  // eslint-disable-next-line no-control-regex -- matching the ANSI color codes is the point of this test
   assert.match(res.stdout, /\u001b\[\d+m\s?INFO\s?\u001b\[\d+m/, 'INFO label has color codes');
   assert.match(res.stdout, /SUCCESS/);
 });

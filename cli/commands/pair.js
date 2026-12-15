@@ -40,7 +40,7 @@ export const handler = async argv => {
   try {
     log.info(`Trying to pair with the TV -> ${chalk.yellow(ip)} (${chalk.yellow(mac)})`);
     log.info(`Please accept the pairing request on the TV...`);
-    let lgTvCtrl = await WebosTvHelper.connect(ip, mac, debug, timeout);
+    await WebosTvHelper.connect(ip, mac, debug, timeout);
     log.success(`Paired with the TV!`);
   } catch (err) {
     log.error(`Could not pair with the TV! Make sure the ip is correct and that the TV is turned on!`);

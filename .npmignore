@@ -3,6 +3,7 @@
 scripts/
 test/
 test-support/
+eslint.config.js
 
 # Local Claude Code files
 .claude/

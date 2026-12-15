@@ -47,7 +47,7 @@ export const handler = async argv => {
   try {
     log.info(`Connecting to TV -> ${chalk.yellow(ip)} (${chalk.yellow(mac)})`);
     log.info(`Please accept the pairing request on the TV if necessary...`);
-    let lgTvCtrl = await WebosTvHelper.connect(ip, mac, debug, timeout);
+    await WebosTvHelper.connect(ip, mac, debug, timeout);
     log.info(`Connected to TV! Storing Tv information...`);
     await WebosTvHelper.addTv(name, ip, mac);
     log.success(`TV successfully stored by name: ${chalk.green(name)}`);

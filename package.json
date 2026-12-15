@@ -6,7 +6,8 @@
   "type": "module",
   "exports": "./index.js",
   "scripts": {
-    "test": "node --experimental-vm-modules --test"
+    "test": "node --experimental-vm-modules --test",
+    "lint": "eslint ."
   },
   "engines": {
     "node": "^22.12.0 || ^24 || ^26",
@@ -51,5 +52,10 @@
   "homepage": "https://github.com/merdok/homebridge-webos-tv#readme",
   "bin": {
     "webostv": "cli/index.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
   }
 }

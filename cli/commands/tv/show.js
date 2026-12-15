@@ -8,9 +8,7 @@ export const builder = {};
 
 export const handler = async argv => {
   const {
-    name,
-    ip,
-    mac
+    name
   } = argv;
 
   if (!name) {
