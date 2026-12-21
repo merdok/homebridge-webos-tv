@@ -372,6 +372,9 @@ Whether the triggers service is enabled. This allows to create occupancy sensors
 - *TER_NUM_5*, *TER_NUM_6*, *TER_NUM_7*, *TER_NUM_8*, *TER_NUM_9*, *TER_NUM_10*, *TER_NUM_11*, *TER_NUM_12*,
 - *3DIGIT_INPUT*, *BML_DATA*, *JAPAN_DISPLAY*, *TELETEXT*, *TEXTOPTION*, *MAGNIFIER_ZOOM*, *SCREEN_REMOT*
 
+Besides the TV remote keys above, these custom commands can be used in `ccRemoteRemap`, `remoteControlButtons` and `remoteSequenceButtons`. They are written in camelCase to tell them apart from the remote keys:
+- *showInputPicker* - opens the input picker of the TV. Useful for example with an AV receiver, where all sources share one HDMI input and the TV does not notice when the receiver switches the source
+
 #### Picture modes
 - *cinema*, *eco*, *expert1*, *expert2*, *game*, *normal*, *photo*, *sports*, *technicolor*,
 - *vivid*, *hdrEffect*,  *hdrCinema*, *hdrCinemaBright*, *hdrExternal*, *hdrGame*,
