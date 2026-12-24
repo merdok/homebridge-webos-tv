@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- Fix the TV and the display being reported as off and not controllable after a restart of the plugin, when the TV screen was off or the screen saver was active at that moment.
 
 
 ## [2.6.0] - 2026-12-21
