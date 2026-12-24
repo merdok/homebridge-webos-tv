@@ -60,5 +60,4 @@ body:
     id: log
     attributes:
       label: Debug log
-      description: The log with `deepDebugLog` and Homebridge debug mode enabled, covering the moment the problem happens.
-      render: shell
+      description: The log with `deepDebugLog` and Homebridge debug mode enabled, covering the moment the problem happens. Paste it in a code block or attach it as a file.
